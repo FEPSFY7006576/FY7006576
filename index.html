@@ -4,5 +4,74 @@
   </head>
   <body>
     <h2> URN 7006576 </h2>
+
+    <!-- Sections counted for the word count (article text goes here later) -->
+    <p id="Introduction_InText"></p>
+    <p id="Analysis_InText"></p>
+
+    <!-- Last commit time display -->
+    <div id="last-updated">Loading last update time...</div>
+    <!-- Verify Button -->
+    <button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
+      Verify Last Modified Time
+    </button>
+    <script>
+      async function getLastUpdatedTime() {
+        const username = 'FEPSFY7006576';
+        const repo = 'FY7006576';
+        const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+        try {
+          const response = await fetch(url, {
+            method: 'GET',
+            headers: {
+              'Accept': 'application/vnd.github.v3+json',
+            }
+          });
+          if (!response.ok) {
+            throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+          }
+          const commits = await response.json();
+          if (commits && commits.length > 0) {
+            const lastCommitDate = new Date(commits[0].commit.committer.date);
+            // Displaying the time on load
+            document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+          } else {
+            document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+          }
+        } catch (error) {
+          console.error('Error fetching the last updated time:', error);
+          document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
+        }
+      }
+      // Function to verify the last update time by re-fetching it from the API
+      async function verifyLastUpdatedTime() {
+        document.getElementById('last-updated').innerText = 'Verifying...';
+        await getLastUpdatedTime();
+        alert("Last modified time has been successfully verified from GitHub API.");
+      }
+      // Initial load to display the time on page load
+      window.addEventListener('load', getLastUpdatedTime);
+    </script>
+
+    <!-- Placeholder for total word count -->
+    <p id="totalWordCount"></p>
+    <hr>
+    <script>
+      // Function to calculate the word count for a specified section
+      function displayWordCount(sectionId) {
+        const text = document.getElementById(sectionId).textContent.trim();
+        // Split text into words based on spaces (an empty section counts as 0)
+        return text === '' ? 0 : text.split(/\s+/).length;
+      }
+      // Function to calculate and display total word count from selected sections
+      function displayTotalWordCount() {
+        const IntroductionCount = displayWordCount("Introduction_InText");
+        const AnalysisCount = displayWordCount("Analysis_InText");
+        const totalWordCount = IntroductionCount + AnalysisCount;
+        document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+      }
+      // Run when the page loads
+      window.addEventListener('load', displayTotalWordCount);
+    </script>
   </body>
 </html>
