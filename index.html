@@ -1,20 +1,109 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How accurate is your smartwatch at tracking your health?</title>
+    <style>
+      body { font-family: Arial, sans-serif; color: #222; background: #fff; max-width: 860px; margin: 0 auto; padding: 0 16px 40px; line-height: 1.55; }
+      h1, h2, h3 { color: #1f3a5f; }
+      h1 { font-size: 1.8em; margin-bottom: 0.2em; }
+      h2 { border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-top: 1.8em; }
+      a { color: #1f3a5f; }
+      #banner { width: 100%; height: auto; display: block; }
+      nav { background: #f2f2f2; border: 1px solid #ccc; padding: 8px 16px; margin: 16px 0; }
+      nav ul { margin: 4px 0; padding-left: 20px; }
+      figure { margin: 20px 0; }
+      figcaption { font-size: 0.9em; color: #444; margin-top: 6px; }
+      table { border-collapse: collapse; }
+      th, td { border: 1px solid #bbb; padding: 4px 8px; }
+      ol.refs li { margin-bottom: 10px; }
+      #last-updated, #totalWordCount { font-size: 0.9em; color: #444; }
+      h2.urn { border: none; }
+      #verify-btn { display: block; margin: 10px auto; padding: 8px 16px; }
+      #hr_chart { width: 100%; height: 320px; }
+      video { max-width: 100%; height: auto; }
+    </style>
   </head>
   <body>
-    <h2> URN 7006576 </h2>
+    <img id="banner" src="WebBanner2026.png" alt="University of Surrey banner">
 
-    <!-- Sections counted for the word count (article text goes here later) -->
-    <p id="Introduction_InText"></p>
-    <p id="Analysis_InText"></p>
+    <h2 class="urn">URN 7006576</h2>
 
-    <!-- Last commit time display -->
+    <h1>How accurate is your smartwatch at tracking your health?</h1>
+
     <div id="last-updated">Loading last update time...</div>
-    <!-- Verify Button -->
-    <button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
+    <button id="verify-btn" onclick="verifyLastUpdatedTime()">
       Verify Last Modified Time
     </button>
+
+    <p id="totalWordCount"></p>
+
+    <nav aria-label="Contents">
+      <strong>Contents</strong>
+      <ul>
+        <li><a href="#abstract">Abstract</a></li>
+        <li><a href="#Introduction">Introduction</a></li>
+        <li><a href="#Analysis">Analysis</a></li>
+        <li><a href="#Conclusion">Conclusion</a></li>
+        <li><a href="#presentation">Presentation</a></li>
+        <li><a href="#references">Reference list</a></li>
+      </ul>
+    </nav>
+
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <p id="Abstract_Text">
+        This article asks how accurate a smartwatch is at tracking health. It combines five studies, Bent et al. (2020), Shcherbina et al. (2017), Fuller et al. (2020), Perez et al. (2019) and Lubitz et al. (2022). For heart rate, consumer watches were out by about 7 bpm at rest and 10 bpm during activity compared with an ECG. For calories, no device came within 20% of the measured figure in a lab test of seven devices (Shcherbina et al., 2017), and a review of 158 studies found no brand accurate (Fuller et al., 2020). For alerts, 84% of irregular pulse notifications matched atrial fibrillation on a simultaneous ECG, but only 34% of notified people with a usable patch showed it on later monitoring. A smartwatch is therefore a good guide to trends and a prompt to seek a check, not a measuring instrument or a medical test.
+      </p>
+    </section>
+
+    <section id="Introduction">
+      <h2>Introduction</h2>
+      <p id="Introduction_InText">
+        Millions of people check their smartwatch every day for their heart rate, calories burned and sometimes a warning about their heartbeat, and many trust those numbers without testing them. Most watches find your pulse with photoplethysmography (PPG), which means shining green light into your wrist and measuring how much bounces back, because blood absorbs light and the amount changes with every beat (<a href="#ref-bent">Bent et al., 2020</a>). An electrocardiogram (ECG) records the heart's electrical signal and is the medical standard; bpm means beats per minute; and atrial fibrillation is an irregular, often fast heart rhythm that raises the risk of stroke (<a href="#ref-perez">Perez et al., 2019</a>). Calories are not measured at all, only estimated from heart rate, movement and personal details (<a href="#ref-shcherbina">Shcherbina et al., 2017</a>). This article asks how accurate a smartwatch really is, and compares what the studies found for heart rate, calories and rhythm alerts.
+      </p>
+    </section>
+
+    <section id="Analysis">
+      <h2>Analysis</h2>
+      <div id="Analysis_InText">
+        <h3>Heart rate</h3>
+        <p>At rest, smartwatch heart rate lands fairly close to an ECG (<a href="#ref-bent">Bent et al., 2020</a>; <a href="#ref-shcherbina">Shcherbina et al., 2017</a>). <a href="#ref-bent">Bent et al. (2020)</a> tested four consumer watches and two research devices on 53 people against a wearable ECG, and the consumer watches were out by 7.2 bpm on average at rest. During activity that rose to 10.2 bpm, and the research devices did worse at 13.9 and 15.9 bpm (Figure 1). The authors report error about 30% higher once people moved. The likely reason is that optical sensors can lock on to the rhythm of repeated movement, such as walking, and mistake it for the pulse (<a href="#ref-bent">Bent et al., 2020</a>). <a href="#ref-shcherbina">Shcherbina et al. (2017)</a> tested seven watches and also found the activity mattered: six had a median heart rate error under 5% while cycling, but error was highest when walking. In <a href="#ref-bent">Bent et al.'s (2020)</a> test the Apple Watch 4 was the most accurate consumer watch, at 4.4 bpm at rest and 4.6 bpm during activity.</p>
+        <h3>Calories</h3>
+        <p><a href="#ref-shcherbina">Shcherbina et al. (2017)</a> tested seven devices on 60 volunteers who sat, walked, ran and cycled while a calorimeter measured the real energy burned. No device got calories within 20% error. The best device still had a median error of about 27% and the worst a median error of about 93%. <a href="#ref-fuller">Fuller et al. (2020)</a> reviewed 158 studies of nine brands and agreed: Fitbit, Apple Watch and Samsung counted steps accurately in the lab, heart rate was accurate but varied by brand, and for energy expenditure no brand was accurate. Part of the problem is that a calorie figure is built in stages: the watch combines a heart rate that may already be off with movement data and your age, height and weight, then runs the company's own formula (<a href="#ref-shcherbina">Shcherbina et al., 2017</a>). An error at any stage carries into the final number. As a worked example of my own, a 27% error on a run that really burned 500 kcal would put the watch about 135 kcal out either way.</p>
+        <h3>Health alerts</h3>
+        <p><a href="#ref-perez">Perez et al. (2019)</a> looked at something different: whether a watch can spot atrial fibrillation. In the Apple Heart Study, 419,297 people wore the watch for a median of 117 days, and only 0.52% received an irregular pulse notification. Two numbers describe how reliable those alerts were. The positive predictive value was 84%: among notified people wearing an ECG patch at the time, 84% showed atrial fibrillation at that same moment. The other number is lower because it asks something different. Of the 450 notified people who returned a usable patch, applied on average 13 days after the alert, only 34% showed atrial fibrillation on it, and the rhythm can come and go. <a href="#ref-lubitz">Lubitz et al. (2022)</a> saw the same split with Fitbit: 98.2% of alerts during patch wear matched atrial fibrillation, yet only 32.2% of notified people with a usable patch showed it overall. An alert is therefore best treated as a prompt to get checked rather than a diagnosis. That is how many people used it: in the Apple Heart Study, 57% of notified participants who answered the survey contacted a health professional (<a href="#ref-perez">Perez et al., 2019</a>).</p>
+        <figure id="figure1">
+          <div id="hr_chart"></div>
+          <figcaption>Figure 1: Mean absolute heart rate error against ECG for consumer and research-grade wearables at rest and during activity; error rises with movement for both groups (<a href="#ref-bent">Bent et al., 2020</a>).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="Conclusion">
+      <h2>Conclusion</h2>
+      <p id="Conclusion_InText">
+        So, how accurate is your smartwatch? Accurate enough for heart rate at rest, poor for calories, and useful but not conclusive for rhythm alerts. A watch is good for resting heart rate, daily steps, trends over weeks and a nudge to see a doctor about an irregular pulse. It is not good for exact calorie counts, for readings during hard exercise, or for replacing a medical test. Readers should watch the direction of the numbers rather than trust a single reading, ignore the calorie figure when deciding what to eat, and talk to a doctor about an alert or symptoms instead of relying on the watch alone.
+      </p>
+    </section>
+
+    <section id="presentation">
+      <h2>Presentation</h2>
+      <video src="presentation.mp4" width="800" height="450" controls></video>
+    </section>
+
+    <section id="references">
+      <h2>Reference list</h2>
+      <ol class="refs">
+        <li id="ref-bent">Bent, B. et al. (2020) 'Investigating sources of inaccuracy in wearable optical heart rate sensors', <em>npj Digital Medicine</em>, 3, article 18. Available at: <a href="https://doi.org/10.1038/s41746-020-0226-6" target="_blank" rel="noopener">https://doi.org/10.1038/s41746-020-0226-6</a> (Accessed: 6 December 2026).</li>
+        <li id="ref-fuller">Fuller, D. et al. (2020) 'Reliability and validity of commercially available wearable devices for measuring steps, energy expenditure, and heart rate: systematic review', <em>JMIR mHealth and uHealth</em>, 8(9), e18694. Available at: <a href="https://doi.org/10.2196/18694" target="_blank" rel="noopener">https://doi.org/10.2196/18694</a> (Accessed: 6 December 2026).</li>
+        <li id="ref-lubitz">Lubitz, S.A. et al. (2022) 'Detection of atrial fibrillation in a large population using wearable devices: the Fitbit Heart Study', <em>Circulation</em>, 146(19), pp. 1415–1424. Available at: <a href="https://doi.org/10.1161/CIRCULATIONAHA.122.060291" target="_blank" rel="noopener">https://doi.org/10.1161/CIRCULATIONAHA.122.060291</a> (Accessed: 6 December 2026).</li>
+        <li id="ref-perez">Perez, M.V. et al. (2019) 'Large-scale assessment of a smartwatch to identify atrial fibrillation', <em>New England Journal of Medicine</em>, 381(20), pp. 1909–1917. Available at: <a href="https://doi.org/10.1056/NEJMoa1901183" target="_blank" rel="noopener">https://doi.org/10.1056/NEJMoa1901183</a> (Accessed: 6 December 2026).</li>
+        <li id="ref-shcherbina">Shcherbina, A. et al. (2017) 'Accuracy in wrist-worn, sensor-based measurements of heart rate and energy expenditure in a diverse cohort', <em>Journal of Personalized Medicine</em>, 7(2), article 3. Available at: <a href="https://doi.org/10.3390/jpm7020003" target="_blank" rel="noopener">https://doi.org/10.3390/jpm7020003</a> (Accessed: 6 December 2026).</li>
+      </ol>
+    </section>
+
     <script>
       async function getLastUpdatedTime() {
         const username = 'FEPSFY7006576';
@@ -33,7 +122,6 @@
           const commits = await response.json();
           if (commits && commits.length > 0) {
             const lastCommitDate = new Date(commits[0].commit.committer.date);
-            // Displaying the time on load
             document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
           } else {
             document.getElementById('last-updated').innerText = 'No commits found in the repository.';
@@ -43,35 +131,50 @@
           document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
         }
       }
-      // Function to verify the last update time by re-fetching it from the API
       async function verifyLastUpdatedTime() {
         document.getElementById('last-updated').innerText = 'Verifying...';
         await getLastUpdatedTime();
         alert("Last modified time has been successfully verified from GitHub API.");
       }
-      // Initial load to display the time on page load
       window.addEventListener('load', getLastUpdatedTime);
     </script>
 
-    <!-- Placeholder for total word count -->
-    <p id="totalWordCount"></p>
-    <hr>
     <script>
-      // Function to calculate the word count for a specified section
+      const countedIds = ["Introduction_InText", "Analysis_InText", "Conclusion_InText"];
       function displayWordCount(sectionId) {
-        const text = document.getElementById(sectionId).textContent.trim();
-        // Split text into words based on spaces (an empty section counts as 0)
+        const el = document.getElementById(sectionId);
+        if (!el) return 0;
+        const text = el.textContent.trim();
         return text === '' ? 0 : text.split(/\s+/).length;
       }
-      // Function to calculate and display total word count from selected sections
       function displayTotalWordCount() {
-        const IntroductionCount = displayWordCount("Introduction_InText");
-        const AnalysisCount = displayWordCount("Analysis_InText");
-        const totalWordCount = IntroductionCount + AnalysisCount;
-        document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+        const total = countedIds.reduce((sum, id) => sum + displayWordCount(id), 0);
+        document.getElementById("totalWordCount").innerText = `Total word count: ${total}`;
       }
-      // Run when the page loads
       window.addEventListener('load', displayTotalWordCount);
+    </script>
+
+    <script src="https://www.gstatic.com/charts/loader.js"></script>
+    <script>
+      google.charts.load('current', { packages: ['corechart'] });
+      google.charts.setOnLoadCallback(drawChart);
+      function drawChart() {
+        const data = google.visualization.arrayToDataTable([
+          ['Condition', 'Mean absolute error (bpm)'],
+          ['Consumer watches, rest', 7.2],
+          ['Consumer watches, activity', 10.2],
+          ['Research-grade bands, rest', 13.9],
+          ['Research-grade bands, activity', 15.9]
+        ]);
+        const options = {
+          title: 'Heart rate error against ECG',
+          legend: { position: 'none' },
+          colors: ['#1f3a5f'],
+          vAxis: { title: 'Mean absolute error (bpm)', minValue: 0 },
+          hAxis: { title: 'Device type and condition', textStyle: { fontSize: 11 } }
+        };
+        new google.visualization.ColumnChart(document.getElementById('hr_chart')).draw(data, options);
+      }
     </script>
   </body>
 </html>
